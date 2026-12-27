@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
   --color-navy-900: #0F172A;
   --color-indigo-600: #4F46E5;
   --color-amber-500: #F59E0B;
@@ -11,4 +12,144 @@ body {
   font-family: var(--font-sans);
   background-color: #F8FAFC;
   color: #0F172A;
+}
+
+/* Eventora shared visual system */
+
+.event-shell {
+  background: #f5f6fa;
+}
+
+.event-hero,
+.event-login {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e1e4ed;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgb(30 35 70 / 5%);
+}
+
+.event-art {
+  overflow: hidden;
+  min-height: 230px;
+  background: #24204d;
+}
+
+.event-hero .event-art {
+  height: 100%;
+}
+
+.event-login-art {
+  display: flex;
+  flex-direction: column;
+  background: #171b3d;
+}
+
+.event-login-art .event-art {
+  flex: 1;
+}
+
+.event-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.event-primary,
+.event-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background .15s,
+    box-shadow .15s;
+}
+
+.event-primary {
+  background: #4f46e5;
+  color: white;
+}
+
+.event-primary:hover {
+  background: #4338ca;
+}
+
+.event-secondary {
+  background: white;
+  border: 1px solid #d6d9e4;
+  color: #252b40;
+}
+
+.event-secondary:hover {
+  background: #f1f1ff;
+}
+
+.event-panel {
+  background: white;
+  border: 1px solid #e1e4ed;
+  border-radius: 14px;
+}
+
+.event-icon {
+  display: inline-flex;
+  padding: 10px;
+  border-radius: 12px;
+  background: #eeedff;
+  color: #4f46e5;
+}
+
+/* Admin dashboard */
+
+.event-admin {
+  background: #f5f6fa;
+}
+
+.event-admin .event-admin-head {
+  background: white;
+  border: 1px solid #e1e4ed;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.event-admin .event-admin-head h1 {
+  color: #171b3d;
+}
+
+.event-admin .event-admin-head::before {
+  content: "ADMIN WORKSPACE";
+  display: block;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767px) {
+  .event-hero,
+  .event-login {
+    grid-template-columns: 1fr;
+  }
+
+  .event-art {
+    min-height: 180px;
+  }
+
+  .event-login-art .event-art {
+    min-height: 180px;
+  }
 }

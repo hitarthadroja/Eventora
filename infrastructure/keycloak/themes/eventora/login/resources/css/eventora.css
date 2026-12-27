@@ -1,0 +1,171 @@
+body.login-pf {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f8fafc;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(124, 58, 237, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(37, 99, 235, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #090b16,
+            #17132b,
+            #0b1020
+        );
+}
+
+/* Brand name */
+
+#kc-header {
+    padding: 35px 0 20px;
+}
+
+#kc-header-wrapper {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+}
+
+/* Login card */
+
+.card-pf {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+
+    background: rgba(30, 27, 50, 0.94);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(124, 58, 237, 0.12);
+}
+
+/* Heading */
+
+#kc-page-title {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+
+.login-pf label {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input fields */
+
+.login-pf .form-control {
+    height: 46px;
+    color: #ffffff;
+    background: #252238;
+    border: 1px solid #51476b;
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 10px 14px;
+}
+
+.login-pf .form-control:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Sign In button */
+
+#kc-login {
+    width: 100%;
+    height: 46px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    );
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#kc-login:hover {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+    );
+
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+}
+
+/* Forgot password */
+
+.login-pf a {
+    color: #c4b5fd;
+}
+
+.login-pf a:hover {
+    color: #ffffff;
+}
+
+/* Password visibility button */
+
+.login-pf .input-group-btn .btn {
+    background: #252238;
+    color: #ffffff;
+    border: 1px solid #51476b;
+}
+
+/* Form spacing */
+
+.login-pf .form-group {
+    margin-bottom: 18px;
+}
+
+/* Error messages */
+
+.login-pf .alert {
+    border-radius: 10px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    #kc-header-wrapper {
+        font-size: 26px;
+        letter-spacing: 4px;
+    }
+
+    .card-pf {
+        margin: 15px;
+        padding: 22px;
+    }
+
+    #kc-page-title {
+        font-size: 23px;
+    }
+}

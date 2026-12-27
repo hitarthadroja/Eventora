@@ -1,7 +1,21 @@
-import { AlertCircle, Lock, Ticket, Sparkles } from "lucide-react";
+import {
+  AlertCircle,
+  Lock,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck
+} from "lucide-react";
+
 import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  useLocation,
+  useNavigate
+} from "react-router-dom";
+
 import { Navbar } from "../../components/Navbar";
+import { EventArtwork } from "../../components/EventArt";
 import { useAuth } from "../../features/auth/AuthContext";
 
 export function LoginPage() {
@@ -17,7 +31,8 @@ export function LoginPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const fromPath = (location.state as { from?: string } | null)?.from;
+  const fromPath =
+    (location.state as { from?: string } | null)?.from;
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -40,70 +55,89 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="event-shell min-h-screen">
       <Navbar />
 
-      <main className="mx-auto flex max-w-md flex-col justify-center px-4 py-16">
-        <div className="rounded-lg border border-slate-200 bg-white p-8">
+      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <section className="event-login">
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-900 text-white">
-            <Ticket className="h-6 w-6" />
-          </div>
-
-          <div className="mt-5 flex items-center gap-2 text-indigo-600">
-            <Sparkles className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wide">
-              Your Event Journey Starts Here
-            </span>
-          </div>
-
-          <h1 className="mt-3 text-2xl font-bold text-slate-900">
-            Welcome to Eventora!
-          </h1>
-
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            Sign in to manage your events, organize experiences and
-            bring people together. Your next great event starts here.
-          </p>
-
-          {(sessionExpired || error) && (
-            <div className="mt-4 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-              <span>
-                {error || "Your session has expired. Please sign in again."}
-              </span>
+          <div className="space-y-4 p-6 sm:p-10">
+            <div className="event-eyebrow">
+              <Sparkles size={16} />
+              Your event journey starts here
             </div>
-          )}
 
-          <button
-            type="button"
-            onClick={handleSignIn}
-            className="mt-6 w-full rounded-md bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
-          >
-            <span className="inline-flex items-center justify-center gap-2">
-              <Lock className="h-4 w-4" />
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+              Welcome to Eventora
+            </h1>
+
+            <p className="text-sm leading-6 text-slate-600">
+              Sign in to manage your events, review
+              submissions and bring people together.
+            </p>
+
+            {(sessionExpired || error) && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"
+              >
+                <AlertCircle
+                  size={18}
+                  className="shrink-0"
+                />
+
+                {error ||
+                  "Your session has expired. Please sign in again."}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={handleSignIn}
+              className="event-primary w-full"
+            >
+              <Lock size={16} />
               Sign In to Eventora
-            </span>
-          </button>
+              <ArrowRight size={16} />
+            </button>
 
-          <div className="mt-6 rounded-md bg-slate-50 p-4">
-            <h2 className="text-sm font-semibold text-slate-900">
-              What can you do with Eventora?
-            </h2>
+            <div className="flex items-start gap-2 text-sm text-slate-600">
+              <ShieldCheck
+                size={18}
+                className="shrink-0 text-indigo-600"
+              />
 
-            <ul className="mt-3 space-y-2 text-xs text-slate-600">
-              <li>✓ Discover exciting events and experiences.</li>
-              <li>✓ Organize and manage your own events.</li>
-              <li>✓ Manage bookings and event activities.</li>
-              <li>✓ Bring your community together.</li>
-            </ul>
+              Secure access for organizers
+              and administrators.
+            </div>
+
+            <Link
+              to="/events"
+              className="text-sm font-semibold text-indigo-600 hover:underline"
+            >
+              Explore events without signing in →
+            </Link>
           </div>
 
-          <p className="mt-5 text-center text-xs text-slate-500">
-            Looking for events? You can explore published events
-            without signing in.
-          </p>
-        </div>
+          <div className="event-login-art">
+            <EventArtwork />
+
+            <div className="p-5">
+              <p className="text-lg font-bold text-white">
+                Made for every event.
+              </p>
+
+              <p className="mt-1 text-sm text-indigo-100">
+                Discover. Explore. Experience.
+              </p>
+
+              <p className="mt-4 text-xs font-semibold tracking-widest text-indigo-200">
+                H × P · Hitarth &amp; Pransh
+              </p>
+            </div>
+          </div>
+
+        </section>
       </main>
     </div>
   );
